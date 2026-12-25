@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1561147249d5e0530e0597d3e6b84a10d7259fc7a4dcc023de487321ccf36a75",
-      "source": {
-        "revision": "edd20d9c61ba7466cef1e4a65f2af5726a3751aa",
-        "path": "README.md",
-        "sha256": "a6a5242d101e11a9899e2a73b9b48dccc9780981c529892d1ac3e63fff13ca60",
-        "authors": [
-          "Paolo Xausa"
-        ],
-        "locator": "Antti Karttunen, OEIS A401383, revision twenty seven, lines five through eight, Xausa’s first index exceeding four and its exact count.",
-        "prior_credit": "Paolo Xausa reported this run in Antti Karttunen’s entry. The companion entry by Karttunen and Xausa records the first positions."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$, start with $x_0=n$. At each step compute\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\nStop at the first result that is not an integer prime, including any nonintegral result. The starting value is never tested. Write $a(n)=k$ if $x_1,\\ldots,x_k$ are prime and $x_{k+1}$ fails the test.\n\nOne has $a(41041447)=5$, and for every integer $0\\le n<41041447$ the run stops with $a(n)\\le4$.",
@@ -35,7 +23,43 @@
           "title": "二次迭代中首次超过四步的连续素数值",
           "value": "首次出现的位置同时要求核实指定起点并排除所有更小的起点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero successful steps means the very first test fails. The seed is never tested. An infinite orbit without failure has no finite length.",
+        "correspondence": {
+          "conclusion": "Exactly five successes there and at most four at every smaller input.",
+          "correspondence": "The divisibility test rules out every nonintegral quotient. Integer division therefore agrees with exact division on each successful step. The earlier tests cover all indices strictly below the count. Failure at that count tests the next output. No term after failure is used.",
+          "definitions": "Nonnegative integer seeds and counts. A successful step produces an integer prime.",
+          "hypotheses": "The indicated starting value and all smaller nonnegative inputs.",
+          "reviewer": "site-review-v5Xr873m0TVE_KUyTE_CokojNA4RebJudKDW237M09g",
+          "scope": "Zero successful steps means the very first test fails. The seed is never tested. An infinite orbit without failure has no finite length.",
+          "source_statement": "For a nonnegative integer $n$, start with $x_0=n$. At each step compute\n$$x_{j+1}=\\frac{x_j^2+x_j+1}{3}.$$\nStop at the first result that is not an integer prime, including any nonintegral result. The starting value is never tested. Write $a(n)=k$ if $x_1,\\ldots,x_k$ are prime and $x_{k+1}$ fails the test.\n\nOne has $a(41041447)=5$, and for every integer $0\\le n<41041447$ the run stops with $a(n)\\le4$."
+        },
+        "dependencies": "Natural numbers, division and divisibility, primality, function iteration, finite indices and lists.",
+        "domains": "Nonnegative integer seeds and counts. A successful step produces an integer prime.",
+        "evidence": {
+          "audit_sha256": "87ea228b746b3807c294aee7907e34fb0bcda312457c23864677f07a3f81a587",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9ecfc8393951607b626f018ff4682881c81edac82cd2cc2469b98b29f66cccf"
+        },
+        "nonvacuity": "Zero stops immediately and four has four successful steps.",
+        "preparer": "site-publication-edd20d9c61ba7466cef1e4a65f2af5726a3751aa",
+        "reviewer": "site-review-v5Xr873m0TVE_KUyTE_CokojNA4RebJudKDW237M09g",
+        "source_sha256": "a6a5242d101e11a9899e2a73b9b48dccc9780981c529892d1ac3e63fff13ca60",
+        "target_digest": "1561147249d5e0530e0597d3e6b84a10d7259fc7a4dcc023de487321ccf36a75"
+      },
+      "source": {
+        "authors": [
+          "Paolo Xausa"
+        ],
+        "locator": "Antti Karttunen, OEIS A401383, revision twenty seven, lines five through eight, Xausa’s first index exceeding four and its exact count.",
+        "path": "README.md",
+        "prior_credit": "Paolo Xausa reported this run in Antti Karttunen’s entry. The companion entry by Karttunen and Xausa records the first positions.",
+        "revision": "edd20d9c61ba7466cef1e4a65f2af5726a3751aa",
+        "sha256": "a6a5242d101e11a9899e2a73b9b48dccc9780981c529892d1ac3e63fff13ca60"
+      },
+      "state": "ready",
+      "target_digest": "1561147249d5e0530e0597d3e6b84a10d7259fc7a4dcc023de487321ccf36a75"
     }
   }
 }
